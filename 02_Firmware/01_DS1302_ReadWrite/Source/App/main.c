@@ -17,7 +17,7 @@ int main()
 {
 	uint8_t i = 0;
 	uint32_t ram_count = 0;
-	ds1302_datetime_t ds1302_datetime_write;
+	//ds1302_datetime_t ds1302_datetime_write;
 
 	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_4);
 	 
@@ -53,19 +53,14 @@ int main()
 
 	while(1)
 	{
-		ds1302_get_datetime(&ds1302_datetime);
 		ram_count++;
-		for(i=0;i<10;i++)
-		{
-			ds1302_write_ram(i,i+ram_count);
-		}
-		// for(i=0;i<10;i++)
-		// {
-		// 	ds1302_read_ram(i,ram_data+i);
-		// } 
-		ds1302_read_ram_len(ram_data,10);
 		if(ram_count % 5 == 0)
 		{
+			for(i=0;i<10;i++)
+			{
+				ds1302_write_ram(i,i+ram_count);
+			}
+			ds1302_read_ram_len(ram_data,10);
 			usart1_printf("ram data:\r\n");
 			for(i=0;i<10;i++)
 			{
@@ -75,7 +70,7 @@ int main()
 			usart1_printf("ds1302_datetime:%d %d %d %d %d %d %d\r\n",ds1302_datetime.year,ds1302_datetime.month,ds1302_datetime.day,ds1302_datetime.hour,ds1302_datetime.minute,ds1302_datetime.second,ds1302_datetime.day_of_week);
 		}
 		
-
+		ds1302_get_datetime(&ds1302_datetime);
 		OLED_Clear_Buffer();  
 		sprintf(show_str,"%d %d %d",ds1302_datetime.year,ds1302_datetime.month,ds1302_datetime.day);
 		OLED_ShowString(0,0,(uint8_t *)show_str,16,1); 

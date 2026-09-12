@@ -439,11 +439,8 @@ static uint8_t bcd_to_dec(uint8_t bcd)
  * @retval None
  */
 static void ds1302_write_enable(void) 
-{
-    uint8_t ctrl;
-    ds1302_read_byte(DS1302_CONTROL_ADDR, &ctrl);
-    ctrl &= ~(1 << 7);   // WP = 0
-    ds1302_write_byte(DS1302_CONTROL_ADDR, ctrl);
+{ 
+    ds1302_write_byte(DS1302_CONTROL_ADDR, 0x00);
 }
 
 /**
@@ -452,11 +449,8 @@ static void ds1302_write_enable(void)
  * @retval None
  */
 static void ds1302_write_disable(void) 
-{
-    uint8_t ctrl;
-    ds1302_read_byte(DS1302_CONTROL_ADDR, &ctrl);
-    ctrl |= (1 << 7);    // WP = 1
-    ds1302_write_byte(DS1302_CONTROL_ADDR, ctrl);
+{ 
+    ds1302_write_byte(DS1302_CONTROL_ADDR, 0x80);
 }
 
 /**
